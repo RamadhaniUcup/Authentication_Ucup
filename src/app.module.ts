@@ -15,6 +15,8 @@ import { PublishersModule } from './publishers/publishers.module.js';
 import { OrdersModule } from './orders/orders.module.js';
 import { PaymentsModule } from './payments/payments.module.js';
 import { ShipmentsModule } from './shipments/shipments.module.js';
+import { PermissionsModule } from './permissions/permissions.module.js';
+import { RolesModule } from './roles/roles.module.js';
   
 
 @Module({
@@ -46,7 +48,7 @@ import { ShipmentsModule } from './shipments/shipments.module.js';
         password: configService.get<string>('DB_PASSWORD'),
         database: configService.get<string>('DB_DATABASE'),
 
-        autoLoadEntities:true, 
+        autoLoadEntities:false, 
 
         // Matikan synchronize agar skema dikelola melalui migrasi
         synchronize: false
@@ -67,7 +69,11 @@ import { ShipmentsModule } from './shipments/shipments.module.js';
 
     PaymentsModule,
 
-    ShipmentsModule
+    ShipmentsModule,
+
+    PermissionsModule,
+
+    RolesModule
   ],
   controllers: [AppController],
   providers: [AppService],

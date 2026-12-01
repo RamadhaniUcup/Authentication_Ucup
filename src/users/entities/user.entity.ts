@@ -1,4 +1,5 @@
-import { Column, CreateDateColumn, DeleteDateColumn, Entity, PrimaryGeneratedColumn, UpdateDateColumn } from "typeorm";
+import { Column, CreateDateColumn, DeleteDateColumn, Entity, OneToMany, PrimaryGeneratedColumn, UpdateDateColumn } from "typeorm";
+import { UserRole } from "../../roles/entities/user-role.entity.js";
 
 @Entity({name:'users'})
 export class User{
@@ -37,4 +38,7 @@ export class User{
 
     @DeleteDateColumn({name:'deleted_at', nullable:true})
     deletedAt: Date;
+
+    @OneToMany(() => UserRole, (userRole) => userRole.user)
+    userRoles: UserRole[];
 }
